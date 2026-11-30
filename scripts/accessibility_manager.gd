@@ -53,7 +53,6 @@ var suppress_focus_announcements: bool = false
 var _font_regular: Font
 var _font_bold: Font
 var _cached_tts_voice: String = ""
-var _tts_checked: bool = false
 
 var _audio_player: AudioStreamPlayer
 var _audio_gen: AudioStreamGenerator
@@ -290,14 +289,13 @@ func get_colorblind_mode_label() -> String:
 
 
 func _get_tts_voice() -> String:
-	if _tts_checked:
+	if not _cached_tts_voice.is_empty():
 		return _cached_tts_voice
-	_tts_checked = true
 	if DisplayServer.get_name() == "headless":
 		return ""
 	var voices: Array = DisplayServer.tts_get_voices()
 	if voices.is_empty():
-		return ""
+		return ""  # no cache: try again on the next announce()
 	for v in voices:
 		var lang := str(v.get("language", "")).to_lower()
 		if lang.begins_with("pt"):

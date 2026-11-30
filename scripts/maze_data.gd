@@ -415,7 +415,7 @@ func get_step_speech(prev_zone: String = "") -> String:
 	if monster_los > 0:
 		parts.append("Cuidado: o monstro está bem à sua frente!")
 	elif goal_los > 0:
-		parts.append("Luz dourada do centro brilha à sua frente!")
+		parts.append("Seu objetivo está logo a frente!")
 	elif get_danger_level() >= 1:
 		parts.append(get_monster_sensory_cue())
 
@@ -462,7 +462,7 @@ func get_scene_description() -> String:
 	if monster_los > 0:
 		back_desc = "o monstro bloqueando o corredor a %d passo%s" % [monster_los, "" if monster_los == 1 else "s"]
 	elif goal_los > 0:
-		back_desc = "uma luz dourada, o centro do labirinto, a %d passo%s" % [goal_los, "" if goal_los == 1 else "s"]
+		back_desc = "um par de asas, o centro do labirinto, a %d passo%s" % [goal_los, "" if goal_los == 1 else "s"]
 	elif ahead_depth > 0:
 		back_desc = "corredor escuro livre por %d passo%s" % [ahead_depth, "" if ahead_depth == 1 else "s"]
 	else:
