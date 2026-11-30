@@ -546,7 +546,7 @@ func _get_tutorial_steps() -> Array[Dictionary]:
 	return [
 		{
 			"title": "Objetivo e Turnos",
-			"body": "Você está no Labirinto de Ícaro e precisa chegar ao centro dourado fugindo do Minotauro.\n• O jogo é por turnos e sem limite de tempo: pense com calma.\n• A cada 2 avanços seus, o monstro dá 1 passo.\n• Bater em parede avisa com som e texto, mas não gasta seu turno.",
+			"body": "Você está no Labirinto de Ícaro e precisa chegar ao centro fugindo do Minotauro.\n• O jogo é por turnos e sem limite de tempo: pense com calma.\n• A cada 2 avanços seus, o monstro dá 1 passo.\n• Bater em parede avisa com som e texto, mas não gasta seu turno.",
 		},
 		{
 			"title": "Como se Movimentar",
