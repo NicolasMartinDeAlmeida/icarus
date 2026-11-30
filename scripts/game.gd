@@ -928,7 +928,7 @@ func _show_end_screen(victory: bool) -> void:
 	if victory:
 		end_title.text = "★ VOCÊ ESCAPOU DO LABIRINTO!"
 		end_title.add_theme_color_override("font_color", pal["ok"])
-		end_body.text = "Parabéns! Você escapou do monstro e alcançou suas asas em %d passos.\nVocê pode jogar de novo no seu ritmo ou voltar ao menu." % maze.steps
+		end_body.text = "Parabéns! Você escapou do monstro e alcançou as asas em %d passos.\nVocê pode jogar de novo no seu ritmo ou voltar ao menu." % maze.steps
 		AccessibilityManager.play_game_sound("victory")
 		AccessibilityManager.announce_sound_cue("[Som: vitória!]")
 		AccessibilityManager.announce("Vitória! Você chegou ao centro do labirinto em %d passos." % maze.steps, "vitoria")
