@@ -11,8 +11,8 @@ const OPTIONS_SCENE: PackedScene = preload("res://scenes/options.tscn")
 @onready var hud_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/HudPanel
 @onready var stats_label: Label = $RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox/StatsLabel
 @onready var mode_toggle_button: Button = $RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox/ModeToggleButton
-@onready var top_minimap_button: Button = $RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox/TopMinimapButton
-@onready var top_options_button: Button = $RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox/TopOptionsButton
+#@onready var top_minimap_button: Button = $RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox/TopMinimapButton
+#@onready var top_options_button: Button = $RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox/TopOptionsButton
 @onready var top_pause_button: Button = $RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox/TopPauseButton
 
 @onready var clean_feedback_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/CleanFeedbackPanel
@@ -37,7 +37,7 @@ const OPTIONS_SCENE: PackedScene = preload("res://scenes/options.tscn")
 @onready var map_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox/MapButton
 @onready var describe_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox/DescribeButton
 @onready var position_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox/PositionButton
-@onready var options_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox/OptionsButton
+#@onready var options_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox/OptionsButton
 @onready var help_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox/HelpButton
 @onready var pause_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox/PauseButton
 
@@ -122,15 +122,15 @@ func _connect_buttons() -> void:
 	turn_around_button.pressed.connect(func() -> void: _do_turn(2))
 
 	mode_toggle_button.pressed.connect(_toggle_clean_hud_mode)
-	top_minimap_button.pressed.connect(_toggle_side_minimap)
-	top_options_button.pressed.connect(_open_options_overlay)
+	#top_minimap_button.pressed.connect(_toggle_side_minimap)
+	#top_options_button.pressed.connect(_open_options_overlay)
 	top_pause_button.pressed.connect(_open_pause)
 
 	map_button.pressed.connect(_toggle_side_minimap)
 	expand_map_button.pressed.connect(_open_map)
 	describe_button.pressed.connect(_announce_scene_description)
 	position_button.pressed.connect(_announce_ariadne)
-	options_button.pressed.connect(_open_options_overlay)
+	#options_button.pressed.connect(_open_options_overlay)
 	help_button.pressed.connect(_open_help_from_button)
 	pause_button.pressed.connect(_open_pause)
 
@@ -165,8 +165,8 @@ func _connect_buttons() -> void:
 
 	var all_btns: Array[Button] = [
 		advance_button, turn_left_button, turn_around_button, turn_right_button,
-		mode_toggle_button, top_minimap_button, top_options_button, top_pause_button,
-		map_button, expand_map_button, describe_button, position_button, options_button, help_button, pause_button,
+		mode_toggle_button, top_pause_button,
+		map_button, expand_map_button, describe_button, position_button, help_button, pause_button,
 		map_speak_button, map_close_button,
 		resume_button, pause_options_button, pause_tutorial_button, restart_button, back_to_menu_button,
 		tutorial_dont_show_button, tutorial_prev_button, tutorial_repeat_button, tutorial_next_button, tutorial_skip_button,
@@ -193,10 +193,10 @@ func _get_button_libras_key(btn: Button) -> String:
 		turn_left_button: return "esquerda"
 		turn_right_button: return "direita"
 		turn_around_button: return "meia_volta"
-		map_button, top_minimap_button, expand_map_button, map_speak_button: return "mapa"
+		map_button, expand_map_button, map_speak_button: return "mapa"
 		describe_button: return "repetir"
 		position_button: return "onde_estou"
-		options_button, top_options_button, pause_options_button: return "opcoes"
+		pause_options_button: return "opcoes"
 		help_button: return "ajuda"
 		pause_button, top_pause_button, resume_button: return "pausa"
 		back_to_menu_button, end_menu_button: return "voltar"
@@ -210,10 +210,10 @@ func _setup_focus_navigation() -> void:
 	]
 	if info_col.visible:
 		main_order.append_array([
-			map_button, describe_button, position_button, options_button, help_button, pause_button,
+			map_button, describe_button, position_button, help_button, pause_button,
 		])
 	main_order.append_array([
-		mode_toggle_button, top_minimap_button, top_options_button, top_pause_button,
+		mode_toggle_button, top_pause_button,
 	])
 	if minimap_panel.visible:
 		main_order.append(expand_map_button)
@@ -384,7 +384,7 @@ func _apply_accessibility() -> void:
 	feedback_label.add_theme_font_size_override("font_size", clampi(body_sz, 13, 22))
 	danger_label.add_theme_font_size_override("font_size", clampi(body_sz, 13, 22))
 
-	for tb in [mode_toggle_button, top_minimap_button, top_options_button, top_pause_button]:
+	for tb in [mode_toggle_button, top_pause_button]:
 		tb.add_theme_font_size_override("font_size", top_btn_sz)
 
 	mini_title.add_theme_color_override("font_color", pal["accent"])
@@ -466,14 +466,14 @@ func _update_dynamic_button_labels() -> void:
 		turn_around_button: "▼ Meia-volta (%s)" % k_back,
 		turn_right_button: "▶ Direita (%s)" % k_right,
 		mode_toggle_button: mode_txt,
-		top_minimap_button: "Mapa (%s)" % k_map,
-		top_options_button: "Opções",
-		top_pause_button: "Pausa (Esc)",
+		#top_minimap_button: "Mapa (%s)" % k_map,
+		#top_options_button: "Opções",
+		top_pause_button: "Menu (Esc)",
 		map_button: "Minimapa (%s): %s" % [k_map, mini_state],
 		expand_map_button: "Ampliar",
 		describe_button: "Ouvir descrição (%s)" % k_desc,
 		position_button: "Fio de Ariadne (%s)" % k_pos,
-		options_button: "Opções",
+		#options_button: "Opções",
 		help_button: "Ajuda (%s)" % k_help,
 		pause_button: "Pausar / Menu (Esc)",
 		map_speak_button: "Ouvir resumo (%s)" % k_desc,
