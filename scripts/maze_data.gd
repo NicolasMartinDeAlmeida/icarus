@@ -110,11 +110,11 @@ func get_zone_name(pos: Vector2i = player_pos) -> String:
 	if pos.x <= 3 and pos.y <= 2:
 		return "Entrada do Labirinto"
 	if pos.x >= 4 and pos.y <= 3:
-		return "Corredor das Teias"
+		return "Açougue dos perdidos"
 	if pos.x <= 3 and pos.y >= 3 and pos.y <= 7:
-		return "Galeria Úmida"
+		return "Galeria de estrelas"
 	if pos.x >= 7 and pos.y >= 4 and pos.y <= 7:
-		return "Salão dos Ecos"
+		return "Salão sem Eco"
 	if pos.y >= 8:
 		return "Passagem do Abismo"
 	return "Corredor Central"
@@ -415,7 +415,7 @@ func get_step_speech(prev_zone: String = "") -> String:
 	if monster_los > 0:
 		parts.append("Cuidado: o monstro está bem à sua frente!")
 	elif goal_los > 0:
-		parts.append("Luz dourada do centro brilha à sua frente!")
+		parts.append("Seu objetivo está logo a frente!")
 	elif get_danger_level() >= 1:
 		parts.append(get_monster_sensory_cue())
 
@@ -462,13 +462,13 @@ func get_scene_description() -> String:
 	if monster_los > 0:
 		back_desc = "o monstro bloqueando o corredor a %d passo%s" % [monster_los, "" if monster_los == 1 else "s"]
 	elif goal_los > 0:
-		back_desc = "uma luz dourada, o centro do labirinto, a %d passo%s" % [goal_los, "" if goal_los == 1 else "s"]
+		back_desc = "um par de asas, o centro do labirinto, a %d passo%s" % [goal_los, "" if goal_los == 1 else "s"]
 	elif ahead_depth > 0:
 		back_desc = "corredor escuro livre por %d passo%s" % [ahead_depth, "" if ahead_depth == 1 else "s"]
 	else:
 		back_desc = "parede de pedra, sem saída"
 
-	var desc := "%s (%s). Teto de pedra com teias nos cantos. À esquerda: %s. À direita: %s. Ao fundo: %s. No chão, lajes úmidas." % [
+	var desc := "%s (%s). As estrelas não ajudam aqueles presos no labirinto. À esquerda: %s. À direita: %s. Ao fundo: %s. No chão, lajes úmidas." % [
 		zone,
 		get_intersection_label(),
 		left_desc,

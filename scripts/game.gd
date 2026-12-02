@@ -546,7 +546,7 @@ func _get_tutorial_steps() -> Array[Dictionary]:
 	return [
 		{
 			"title": "Objetivo e Turnos",
-			"body": "Você está no Labirinto de Ícaro e precisa chegar ao centro dourado fugindo do Minotauro.\n• O jogo é por turnos e sem limite de tempo: pense com calma.\n• A cada 2 avanços seus, o monstro dá 1 passo.\n• Bater em parede avisa com som e texto, mas não gasta seu turno.",
+			"body": "Você está no Labirinto de Ícaro e precisa chegar ao centro fugindo do Minotauro.\n• O jogo é por turnos e sem limite de tempo: pense com calma.\n• A cada 2 avanços seus, o monstro dá 1 passo.\n• Bater em parede avisa com som e texto, mas não gasta seu turno.",
 		},
 		{
 			"title": "Como se Movimentar",
@@ -926,9 +926,9 @@ func _show_end_screen(victory: bool) -> void:
 	end_modal.visible = true
 
 	if victory:
-		end_title.text = "★ VOCÊ CHEGOU AO CENTRO!"
+		end_title.text = "★ VOCÊ ESCAPOU DO LABIRINTO!"
 		end_title.add_theme_color_override("font_color", pal["ok"])
-		end_body.text = "Parabéns! Você escapou do monstro e alcançou o centro do labirinto em %d passos.\nVocê pode jogar de novo no seu ritmo ou voltar ao menu." % maze.steps
+		end_body.text = "Parabéns! Você escapou do monstro e alcançou as asas em %d passos.\nVocê pode jogar de novo no seu ritmo ou voltar ao menu." % maze.steps
 		AccessibilityManager.play_game_sound("victory")
 		AccessibilityManager.announce_sound_cue("[Som: vitória!]")
 		AccessibilityManager.announce("Vitória! Você chegou ao centro do labirinto em %d passos." % maze.steps, "vitoria")
