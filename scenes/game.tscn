@@ -49,41 +49,6 @@ theme_override_constants/margin_bottom = 10
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="HudPanel" type="PanelContainer" parent="RootVBox/BodyMargin/BodyVBox" unique_id=2042800527]
-layout_mode = 2
-
-[node name="HudHBox" type="HBoxContainer" parent="RootVBox/BodyMargin/BodyVBox/HudPanel" unique_id=501843177]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="StatsLabel" type="Label" parent="RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox" unique_id=1959725962]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Entrada do Labirinto  |  Leste  |  Passos: 0"
-autowrap_mode = 3
-
-[node name="ModeToggleButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox" unique_id=262345326]
-custom_minimum_size = Vector2(138, 36)
-layout_mode = 2
-text = "Modo Limpo (V)"
-
-[node name="TopMinimapButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox" unique_id=1914145180]
-visible = false
-custom_minimum_size = Vector2(114, 36)
-layout_mode = 2
-text = "Mapa (E)"
-
-[node name="TopOptionsButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox" unique_id=60669776]
-visible = false
-custom_minimum_size = Vector2(96, 36)
-layout_mode = 2
-text = "Opções"
-
-[node name="TopPauseButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox" unique_id=2096168096]
-custom_minimum_size = Vector2(122, 36)
-layout_mode = 2
-text = "Pausa (Esc)"
-
 [node name="CleanFeedbackPanel" type="PanelContainer" parent="RootVBox/BodyMargin/BodyVBox" unique_id=300797265]
 visible = false
 layout_mode = 2
@@ -112,7 +77,6 @@ size_flags_vertical = 3
 custom_minimum_size = Vector2(300, 300)
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
 script = ExtResource("3_corridor")
 
 [node name="PadGrid" type="GridContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/StageCol" unique_id=1006167967]
@@ -152,114 +116,157 @@ custom_minimum_size = Vector2(128, 46)
 layout_mode = 2
 text = "▶ Direita"
 
-[node name="InfoCol" type="VBoxContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox" unique_id=225063404]
+[node name="VBoxContainer" type="VBoxContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox" unique_id=1955163330]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HudPanel" type="PanelContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer" unique_id=2042800527]
+layout_mode = 2
+
+[node name="HudHBox" type="HBoxContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HudPanel" unique_id=501843177]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StatsLabel" type="Label" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HudPanel/HudHBox" unique_id=1959725962]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Entrada do Labirinto  |  Leste  |  Passos: 0"
+autowrap_mode = 3
+
+[node name="ModeToggleButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HudPanel/HudHBox" unique_id=262345326]
+custom_minimum_size = Vector2(138, 36)
+layout_mode = 2
+text = "Modo Limpo (V)"
+
+[node name="TopMinimapButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HudPanel/HudHBox" unique_id=1914145180]
+visible = false
+custom_minimum_size = Vector2(114, 36)
+layout_mode = 2
+text = "Mapa (E)"
+
+[node name="TopOptionsButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HudPanel/HudHBox" unique_id=60669776]
+visible = false
+custom_minimum_size = Vector2(96, 36)
+layout_mode = 2
+text = "Opções"
+
+[node name="TopPauseButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HudPanel/HudHBox" unique_id=2096168096]
+custom_minimum_size = Vector2(122, 36)
+layout_mode = 2
+text = "Pausa (Esc)"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer" unique_id=1588452971]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="InfoCol" type="VBoxContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer" unique_id=225063404]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="FeedbackPanel" type="PanelContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol" unique_id=711281369]
+[node name="FeedbackPanel" type="PanelContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol" unique_id=711281369]
 layout_mode = 2
 
-[node name="FeedbackLabel" type="Label" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/FeedbackPanel" unique_id=1769531851]
+[node name="FeedbackLabel" type="Label" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/FeedbackPanel" unique_id=1769531851]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 text = "✔ Você entrou no labirinto."
 autowrap_mode = 3
 
-[node name="DangerPanel" type="PanelContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol" unique_id=1354754344]
+[node name="DangerPanel" type="PanelContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol" unique_id=1354754344]
 layout_mode = 2
 
-[node name="DangerLabel" type="Label" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/DangerPanel" unique_id=189082830]
+[node name="DangerLabel" type="Label" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/DangerPanel" unique_id=189082830]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 text = "Monstro distante."
 autowrap_mode = 3
 
-[node name="ToolsPanel" type="PanelContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol" unique_id=694270041]
+[node name="ToolsPanel" type="PanelContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol" unique_id=694270041]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ToolsVBox" type="VBoxContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel" unique_id=1255904774]
+[node name="ToolsVBox" type="VBoxContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/ToolsPanel" unique_id=1255904774]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="MapButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox" unique_id=586791598]
+[node name="MapButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/ToolsPanel/ToolsVBox" unique_id=586791598]
 custom_minimum_size = Vector2(0, 38)
 layout_mode = 2
 size_flags_vertical = 3
 text = "Minimapa (E): Fechado"
 
-[node name="DescribeButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox" unique_id=816093742]
+[node name="DescribeButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/ToolsPanel/ToolsVBox" unique_id=816093742]
 custom_minimum_size = Vector2(0, 38)
 layout_mode = 2
 size_flags_vertical = 3
 text = "Ouvir descrição (M)"
 
-[node name="PositionButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox" unique_id=1186847398]
+[node name="PositionButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/ToolsPanel/ToolsVBox" unique_id=1186847398]
 custom_minimum_size = Vector2(0, 38)
 layout_mode = 2
 size_flags_vertical = 3
 text = "Fio de Ariadne (P)"
 
-[node name="OptionsButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox" unique_id=1686416170]
+[node name="OptionsButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/ToolsPanel/ToolsVBox" unique_id=1686416170]
 visible = false
 custom_minimum_size = Vector2(0, 38)
 layout_mode = 2
 size_flags_vertical = 3
 text = "Opções"
 
-[node name="HelpButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox" unique_id=1799782621]
+[node name="HelpButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/ToolsPanel/ToolsVBox" unique_id=1799782621]
 custom_minimum_size = Vector2(0, 38)
 layout_mode = 2
 size_flags_vertical = 3
 text = "Ajuda (H)"
 
-[node name="PauseButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox" unique_id=1778664184]
+[node name="PauseButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/ToolsPanel/ToolsVBox" unique_id=1778664184]
 custom_minimum_size = Vector2(0, 38)
 layout_mode = 2
 size_flags_vertical = 3
 text = "Pausar / Menu (Esc)"
 
-[node name="RightCol" type="VBoxContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox" unique_id=1595013047]
+[node name="RightCol" type="VBoxContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer" unique_id=1595013047]
 custom_minimum_size = Vector2(266, 0)
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="MiniMapPanel" type="PanelContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol" unique_id=17431558]
+[node name="MiniMapPanel" type="PanelContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol" unique_id=17431558]
 visible = false
 custom_minimum_size = Vector2(266, 252)
 layout_mode = 2
 
-[node name="MiniVBox" type="VBoxContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol/MiniMapPanel" unique_id=1174702750]
+[node name="MiniVBox" type="VBoxContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol/MiniMapPanel" unique_id=1174702750]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="MiniHeader" type="HBoxContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol/MiniMapPanel/MiniVBox" unique_id=342054346]
+[node name="MiniHeader" type="HBoxContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol/MiniMapPanel/MiniVBox" unique_id=342054346]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="MiniTitle" type="Label" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol/MiniMapPanel/MiniVBox/MiniHeader" unique_id=548173636]
+[node name="MiniTitle" type="Label" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol/MiniMapPanel/MiniVBox/MiniHeader" unique_id=548173636]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Minimapa"
 
-[node name="ExpandMapButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol/MiniMapPanel/MiniVBox/MiniHeader" unique_id=503931165]
+[node name="ExpandMapButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol/MiniMapPanel/MiniVBox/MiniHeader" unique_id=503931165]
 custom_minimum_size = Vector2(92, 32)
 layout_mode = 2
 text = "Ampliar"
 
-[node name="SideMazeMapView" type="Control" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol/MiniMapPanel/MiniVBox" unique_id=1246522250]
+[node name="SideMazeMapView" type="Control" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol/MiniMapPanel/MiniVBox" unique_id=1246522250]
 custom_minimum_size = Vector2(236, 170)
 layout_mode = 2
 size_flags_vertical = 3
 script = ExtResource("4_mapview")
 
-[node name="MiniLegend" type="Label" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol/MiniMapPanel/MiniVBox" unique_id=1126721078]
+[node name="MiniLegend" type="Label" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol/MiniMapPanel/MiniVBox" unique_id=1126721078]
 layout_mode = 2
 text = "▲Você  ★Centro  ◆Monstro"
 horizontal_alignment = 1
 
-[node name="LibrasSpacer" type="Control" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol" unique_id=1322045578]
+[node name="LibrasSpacer" type="Control" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol" unique_id=1322045578]
 custom_minimum_size = Vector2(266, 332)
 layout_mode = 2
 size_flags_vertical = 3

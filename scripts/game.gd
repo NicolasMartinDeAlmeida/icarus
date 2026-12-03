@@ -8,12 +8,12 @@ extends Control
 const OPTIONS_SCENE: PackedScene = preload("res://scenes/options.tscn")
 
 @onready var background_rect: ColorRect = $Background
-@onready var hud_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/HudPanel
-@onready var stats_label: Label = $RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox/StatsLabel
-@onready var mode_toggle_button: Button = $RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox/ModeToggleButton
+@onready var hud_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HudPanel
+@onready var stats_label: Label = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HudPanel/HudHBox/StatsLabel
+@onready var mode_toggle_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HudPanel/HudHBox/ModeToggleButton
 #@onready var top_minimap_button: Button = $RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox/TopMinimapButton
 #@onready var top_options_button: Button = $RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox/TopOptionsButton
-@onready var top_pause_button: Button = $RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox/TopPauseButton
+@onready var top_pause_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HudPanel/HudHBox/TopPauseButton
 
 @onready var clean_feedback_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/CleanFeedbackPanel
 @onready var clean_feedback_label: Label = $RootVBox/BodyMargin/BodyVBox/CleanFeedbackPanel/CleanFeedbackLabel
@@ -27,27 +27,27 @@ const OPTIONS_SCENE: PackedScene = preload("res://scenes/options.tscn")
 @onready var turn_around_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/StageCol/PadGrid/TurnAroundButton
 @onready var turn_right_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/StageCol/PadGrid/TurnRightButton
 
-@onready var info_col: VBoxContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol
-@onready var feedback_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/FeedbackPanel
-@onready var feedback_label: Label = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/FeedbackPanel/FeedbackLabel
-@onready var danger_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/DangerPanel
-@onready var danger_label: Label = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/DangerPanel/DangerLabel
-@onready var tools_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel
+@onready var info_col: VBoxContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol
+@onready var feedback_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/FeedbackPanel
+@onready var feedback_label: Label = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/FeedbackPanel/FeedbackLabel
+@onready var danger_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/DangerPanel
+@onready var danger_label: Label = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/DangerPanel/DangerLabel
+@onready var tools_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/ToolsPanel
 
-@onready var map_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox/MapButton
-@onready var describe_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox/DescribeButton
-@onready var position_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox/PositionButton
+@onready var map_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/ToolsPanel/ToolsVBox/MapButton
+@onready var describe_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/ToolsPanel/ToolsVBox/DescribeButton
+@onready var position_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/ToolsPanel/ToolsVBox/PositionButton
 #@onready var options_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox/OptionsButton
-@onready var help_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox/HelpButton
-@onready var pause_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox/PauseButton
+@onready var help_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/ToolsPanel/ToolsVBox/HelpButton
+@onready var pause_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/ToolsPanel/ToolsVBox/PauseButton
 
-@onready var right_col: VBoxContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol
-@onready var minimap_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol/MiniMapPanel
-@onready var mini_title: Label = $RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol/MiniMapPanel/MiniVBox/MiniHeader/MiniTitle
-@onready var expand_map_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol/MiniMapPanel/MiniVBox/MiniHeader/ExpandMapButton
-@onready var side_maze_map_view: MazeMapView = $RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol/MiniMapPanel/MiniVBox/SideMazeMapView
-@onready var mini_legend: Label = $RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol/MiniMapPanel/MiniVBox/MiniLegend
-@onready var libras_spacer: Control = $RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol/LibrasSpacer
+@onready var right_col: VBoxContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol
+@onready var minimap_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol/MiniMapPanel
+@onready var mini_title: Label = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol/MiniMapPanel/MiniVBox/MiniHeader/MiniTitle
+@onready var expand_map_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol/MiniMapPanel/MiniVBox/MiniHeader/ExpandMapButton
+@onready var side_maze_map_view: MazeMapView = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol/MiniMapPanel/MiniVBox/SideMazeMapView
+@onready var mini_legend: Label = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol/MiniMapPanel/MiniVBox/MiniLegend
+@onready var libras_spacer: Control = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol/LibrasSpacer
 
 @onready var map_modal: ColorRect = $MapModal
 @onready var map_panel: PanelContainer = $MapModal/Center/MapPanel
