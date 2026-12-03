@@ -68,11 +68,13 @@ layout_mode = 2
 text = "Modo Limpo (V)"
 
 [node name="TopMinimapButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox" unique_id=1914145180]
+visible = false
 custom_minimum_size = Vector2(114, 36)
 layout_mode = 2
 text = "Mapa (E)"
 
 [node name="TopOptionsButton" type="Button" parent="RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox" unique_id=60669776]
+visible = false
 custom_minimum_size = Vector2(96, 36)
 layout_mode = 2
 text = "Opções"
