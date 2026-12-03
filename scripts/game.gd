@@ -19,6 +19,7 @@ const OPTIONS_SCENE: PackedScene = preload("res://scenes/options.tscn")
 @onready var clean_feedback_label: Label = $RootVBox/BodyMargin/BodyVBox/CleanFeedbackPanel/CleanFeedbackLabel
 
 @onready var stage_col: VBoxContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/StageCol
+@onready var caption_spacer: Control = $RootVBox/BodyMargin/BodyVBox/MainHBox/StageCol/CaptionSpacer
 @onready var corridor_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/StageCol/CorridorPanel
 @onready var corridor_view: CorridorView = $RootVBox/BodyMargin/BodyVBox/MainHBox/StageCol/CorridorPanel/CorridorView
 
@@ -108,11 +109,17 @@ func _ready() -> void:
 
 	_apply_accessibility()
 	_start_new_run(true)
+	
+	if AccessibilityOverlay != null:
+		AccessibilityOverlay.set_caption_anchor(caption_spacer)
 
 
 func _exit_tree() -> void:
 	if AccessibilityManager.settings_changed.is_connected(_apply_accessibility):
 		AccessibilityManager.settings_changed.disconnect(_apply_accessibility)
+	
+	if AccessibilityOverlay != null:
+		AccessibilityOverlay.release_caption_anchor(caption_spacer)
 
 
 func _connect_buttons() -> void:
@@ -373,6 +380,8 @@ func _apply_accessibility() -> void:
 	minimap_panel.visible = AccessibilityManager.minimap_visible
 	libras_spacer.visible = AccessibilityManager.libras_enabled
 	right_col.visible = AccessibilityManager.minimap_visible or AccessibilityManager.libras_enabled
+	caption_spacer.visible = AccessibilityManager.caption_mode != 0
+	caption_spacer.custom_minimum_size.y = AccessibilityOverlay.get_caption_reserved_height()
 
 	var body_sz := AccessibilityManager.get_scaled_font_size(14)
 	var top_btn_sz := clampi(AccessibilityManager.get_scaled_font_size(13), 12, 18)

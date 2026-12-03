@@ -69,6 +69,10 @@ custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_override_constants/separation = 8
 
+[node name="CaptionSpacer" type="Control" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/StageCol" unique_id=270038121]
+visible = false
+layout_mode = 2
+
 [node name="CorridorPanel" type="PanelContainer" parent="RootVBox/BodyMargin/BodyVBox/MainHBox/StageCol" unique_id=735626568]
 layout_mode = 2
 size_flags_vertical = 3
