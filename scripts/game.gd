@@ -743,13 +743,13 @@ func _do_move_forward() -> void:
 			AccessibilityManager.play_game_sound("monster_far", mpan)
 			AccessibilityManager.announce_sound_cue("[Som: passos distantes do monstro %s]" % mdir)
 
-	var step_msg := maze.get_step_speech(prev_zone)
+	var step_msg := maze.get_step_speech(prev_zone, false)
 	if danger >= 2:
 		_set_feedback("⚠ " + step_msg, "warn")
 	else:
 		_set_feedback("✔ " + step_msg, "ok")
 
-	var spoken := "Avançou. " + (step_msg if AccessibilityManager.audio_description else ("Voltado para " + MazeData.DIR_NAMES[maze.player_dir] + "."))
+	var spoken := "Avançou. " + (maze.get_step_speech(prev_zone) if AccessibilityManager.audio_description else ("Voltado para " + MazeData.DIR_NAMES[maze.player_dir] + "."))
 	AccessibilityManager.announce(spoken, "avancar")
 
 
@@ -774,12 +774,12 @@ func _do_turn(delta: int) -> void:
 		action_txt = "Virou à direita."
 		libras_k = "direita"
 
-	var step_msg := maze.get_step_speech()
+	var step_msg := maze.get_step_speech("", false)
 	_set_feedback("✔ " + action_txt + " " + step_msg, "ok")
 
 	var spoken := action_txt + " Voltado para " + str(res["dir_name"]) + "."
 	if AccessibilityManager.audio_description:
-		spoken += " " + step_msg
+		spoken += " " + maze.get_step_speech()
 	AccessibilityManager.announce(spoken, libras_k)
 
 

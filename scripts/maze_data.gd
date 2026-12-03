@@ -400,7 +400,7 @@ func _describe_immediate_exits() -> String:
 	return ", ".join(parts) + "."
 
 
-func get_step_speech(prev_zone: String = "") -> String:
+func get_step_speech(prev_zone: String = "", include_danger: bool = true) -> String:
 	var parts: Array[String] = []
 	var zone := get_zone_name()
 	if not prev_zone.is_empty() and zone != prev_zone:
@@ -416,7 +416,7 @@ func get_step_speech(prev_zone: String = "") -> String:
 		parts.append("Cuidado: o monstro está bem à sua frente!")
 	elif goal_los > 0:
 		parts.append("Seu objetivo está logo a frente!")
-	elif get_danger_level() >= 1:
+	elif include_danger and get_danger_level() >= 1:
 		parts.append(get_monster_sensory_cue())
 
 	return " ".join(parts)
