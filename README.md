@@ -1,4 +1,4 @@
-# icarus
+# Icarus
 
 Icarus é um jogo de labirinto em primeira pessoa. O projeto se trata de um trabalho feito a partir da matéria Interação Humano-Computador da UFABC, focado no design universal, design ético e design participativo.
 
