@@ -53,9 +53,12 @@ const LIBRAS_VIDEO_MAP: Dictionary = {
 
 var _caption_timer: Timer
 var _previous_focus: Control = null
+var _caption_anchor: Control = null
+var _caption_saved: Dictionary = {}
 
 
 func _ready() -> void:
+	set_process(false)
 	_caption_timer = Timer.new()
 	_caption_timer.one_shot = true
 	_caption_timer.timeout.connect(_on_caption_timeout)
@@ -140,6 +143,8 @@ func _apply_settings() -> void:
 
 	if AccessibilityManager.caption_mode == 0:
 		caption_bar.visible = false
+	elif _caption_anchor != null:
+		caption_bar.visible = true
 
 
 func _on_message_announced(text: String, libras_key: String, is_sound_cue: bool) -> void:
@@ -185,7 +190,10 @@ func _update_libras_media(libras_key: String, fallback_text: String) -> void:
 
 
 func _on_caption_timeout() -> void:
-	caption_bar.visible = false
+	if _caption_anchor != null and AccessibilityManager.caption_mode != 0:
+		caption_label.text = ""
+	else:
+		caption_bar.visible = false
 
 
 func _open_help() -> void:
@@ -208,3 +216,49 @@ func _close_help() -> void:
 	if is_instance_valid(_previous_focus) and _previous_focus.is_inside_tree() and _previous_focus.visible:
 		_previous_focus.grab_focus.call_deferred()
 	_previous_focus = null
+
+func get_caption_reserved_height() -> float:
+	var sz := clampi(AccessibilityManager.get_scaled_font_size(14), 14, 26)
+	return 3.0 * ceilf(sz * 1.35) + 16.0
+
+
+func set_caption_anchor(anchor: Control) -> void:
+	if _caption_anchor == null:
+		_caption_saved = {
+			"al": caption_bar.anchor_left, "at": caption_bar.anchor_top,
+			"ar": caption_bar.anchor_right, "ab": caption_bar.anchor_bottom,
+			"ol": caption_bar.offset_left, "ot": caption_bar.offset_top,
+			"or": caption_bar.offset_right, "ob": caption_bar.offset_bottom,
+		}
+	_caption_anchor = anchor
+	caption_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	caption_label.max_lines_visible = 3
+	caption_bar.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	set_process(true)
+	_apply_settings()
+
+
+func release_caption_anchor(anchor: Control) -> void:
+	if _caption_anchor != anchor:
+		return
+	_caption_anchor = null
+	set_process(false)
+	caption_label.max_lines_visible = -1
+	if not _caption_saved.is_empty():
+		caption_bar.anchor_left = _caption_saved["al"]
+		caption_bar.anchor_top = _caption_saved["at"]
+		caption_bar.anchor_right = _caption_saved["ar"]
+		caption_bar.anchor_bottom = _caption_saved["ab"]
+		caption_bar.offset_left = _caption_saved["ol"]
+		caption_bar.offset_top = _caption_saved["ot"]
+		caption_bar.offset_right = _caption_saved["or"]
+		caption_bar.offset_bottom = _caption_saved["ob"]
+	caption_bar.visible = false
+
+
+func _process(_delta: float) -> void:
+	if _caption_anchor == null or not is_instance_valid(_caption_anchor):
+		return
+	var r := _caption_anchor.get_global_rect()
+	caption_bar.global_position = r.position
+	caption_bar.size = r.size

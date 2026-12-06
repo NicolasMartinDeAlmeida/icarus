@@ -8,17 +8,18 @@ extends Control
 const OPTIONS_SCENE: PackedScene = preload("res://scenes/options.tscn")
 
 @onready var background_rect: ColorRect = $Background
-@onready var hud_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/HudPanel
-@onready var stats_label: Label = $RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox/StatsLabel
-@onready var mode_toggle_button: Button = $RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox/ModeToggleButton
-@onready var top_minimap_button: Button = $RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox/TopMinimapButton
-@onready var top_options_button: Button = $RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox/TopOptionsButton
-@onready var top_pause_button: Button = $RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox/TopPauseButton
+@onready var hud_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HudPanel
+@onready var stats_label: Label = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HudPanel/HudHBox/StatsLabel
+@onready var mode_toggle_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HudPanel/HudHBox/ModeToggleButton
+#@onready var top_minimap_button: Button = $RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox/TopMinimapButton
+#@onready var top_options_button: Button = $RootVBox/BodyMargin/BodyVBox/HudPanel/HudHBox/TopOptionsButton
+@onready var top_pause_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HudPanel/HudHBox/TopPauseButton
 
 @onready var clean_feedback_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/CleanFeedbackPanel
 @onready var clean_feedback_label: Label = $RootVBox/BodyMargin/BodyVBox/CleanFeedbackPanel/CleanFeedbackLabel
 
 @onready var stage_col: VBoxContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/StageCol
+@onready var caption_spacer: Control = $RootVBox/BodyMargin/BodyVBox/MainHBox/StageCol/CaptionSpacer
 @onready var corridor_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/StageCol/CorridorPanel
 @onready var corridor_view: CorridorView = $RootVBox/BodyMargin/BodyVBox/MainHBox/StageCol/CorridorPanel/CorridorView
 
@@ -27,27 +28,27 @@ const OPTIONS_SCENE: PackedScene = preload("res://scenes/options.tscn")
 @onready var turn_around_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/StageCol/PadGrid/TurnAroundButton
 @onready var turn_right_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/StageCol/PadGrid/TurnRightButton
 
-@onready var info_col: VBoxContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol
-@onready var feedback_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/FeedbackPanel
-@onready var feedback_label: Label = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/FeedbackPanel/FeedbackLabel
-@onready var danger_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/DangerPanel
-@onready var danger_label: Label = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/DangerPanel/DangerLabel
-@onready var tools_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel
+@onready var info_col: VBoxContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol
+@onready var feedback_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/FeedbackPanel
+@onready var feedback_label: Label = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/FeedbackPanel/FeedbackLabel
+@onready var danger_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/DangerPanel
+@onready var danger_label: Label = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/DangerPanel/DangerLabel
+@onready var tools_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/ToolsPanel
 
-@onready var map_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox/MapButton
-@onready var describe_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox/DescribeButton
-@onready var position_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox/PositionButton
-@onready var options_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox/OptionsButton
-@onready var help_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox/HelpButton
-@onready var pause_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox/PauseButton
+@onready var map_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/ToolsPanel/ToolsVBox/MapButton
+@onready var describe_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/ToolsPanel/ToolsVBox/DescribeButton
+@onready var position_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/ToolsPanel/ToolsVBox/PositionButton
+#@onready var options_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/InfoCol/ToolsPanel/ToolsVBox/OptionsButton
+@onready var help_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/ToolsPanel/ToolsVBox/HelpButton
+@onready var pause_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/InfoCol/ToolsPanel/ToolsVBox/PauseButton
 
-@onready var right_col: VBoxContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol
-@onready var minimap_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol/MiniMapPanel
-@onready var mini_title: Label = $RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol/MiniMapPanel/MiniVBox/MiniHeader/MiniTitle
-@onready var expand_map_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol/MiniMapPanel/MiniVBox/MiniHeader/ExpandMapButton
-@onready var side_maze_map_view: MazeMapView = $RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol/MiniMapPanel/MiniVBox/SideMazeMapView
-@onready var mini_legend: Label = $RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol/MiniMapPanel/MiniVBox/MiniLegend
-@onready var libras_spacer: Control = $RootVBox/BodyMargin/BodyVBox/MainHBox/RightCol/LibrasSpacer
+@onready var right_col: VBoxContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol
+@onready var minimap_panel: PanelContainer = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol/MiniMapPanel
+@onready var mini_title: Label = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol/MiniMapPanel/MiniVBox/MiniHeader/MiniTitle
+@onready var expand_map_button: Button = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol/MiniMapPanel/MiniVBox/MiniHeader/ExpandMapButton
+@onready var side_maze_map_view: MazeMapView = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol/MiniMapPanel/MiniVBox/SideMazeMapView
+@onready var mini_legend: Label = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol/MiniMapPanel/MiniVBox/MiniLegend
+@onready var libras_spacer: Control = $RootVBox/BodyMargin/BodyVBox/MainHBox/VBoxContainer/HBoxContainer/RightCol/LibrasSpacer
 
 @onready var map_modal: ColorRect = $MapModal
 @onready var map_panel: PanelContainer = $MapModal/Center/MapPanel
@@ -108,11 +109,17 @@ func _ready() -> void:
 
 	_apply_accessibility()
 	_start_new_run(true)
+	
+	if AccessibilityOverlay != null:
+		AccessibilityOverlay.set_caption_anchor(caption_spacer)
 
 
 func _exit_tree() -> void:
 	if AccessibilityManager.settings_changed.is_connected(_apply_accessibility):
 		AccessibilityManager.settings_changed.disconnect(_apply_accessibility)
+	
+	if AccessibilityOverlay != null:
+		AccessibilityOverlay.release_caption_anchor(caption_spacer)
 
 
 func _connect_buttons() -> void:
@@ -122,15 +129,15 @@ func _connect_buttons() -> void:
 	turn_around_button.pressed.connect(func() -> void: _do_turn(2))
 
 	mode_toggle_button.pressed.connect(_toggle_clean_hud_mode)
-	top_minimap_button.pressed.connect(_toggle_side_minimap)
-	top_options_button.pressed.connect(_open_options_overlay)
+	#top_minimap_button.pressed.connect(_toggle_side_minimap)
+	#top_options_button.pressed.connect(_open_options_overlay)
 	top_pause_button.pressed.connect(_open_pause)
 
 	map_button.pressed.connect(_toggle_side_minimap)
 	expand_map_button.pressed.connect(_open_map)
 	describe_button.pressed.connect(_announce_scene_description)
 	position_button.pressed.connect(_announce_ariadne)
-	options_button.pressed.connect(_open_options_overlay)
+	#options_button.pressed.connect(_open_options_overlay)
 	help_button.pressed.connect(_open_help_from_button)
 	pause_button.pressed.connect(_open_pause)
 
@@ -165,8 +172,8 @@ func _connect_buttons() -> void:
 
 	var all_btns: Array[Button] = [
 		advance_button, turn_left_button, turn_around_button, turn_right_button,
-		mode_toggle_button, top_minimap_button, top_options_button, top_pause_button,
-		map_button, expand_map_button, describe_button, position_button, options_button, help_button, pause_button,
+		mode_toggle_button, top_pause_button,
+		map_button, expand_map_button, describe_button, position_button, help_button, pause_button,
 		map_speak_button, map_close_button,
 		resume_button, pause_options_button, pause_tutorial_button, restart_button, back_to_menu_button,
 		tutorial_dont_show_button, tutorial_prev_button, tutorial_repeat_button, tutorial_next_button, tutorial_skip_button,
@@ -193,10 +200,10 @@ func _get_button_libras_key(btn: Button) -> String:
 		turn_left_button: return "esquerda"
 		turn_right_button: return "direita"
 		turn_around_button: return "meia_volta"
-		map_button, top_minimap_button, expand_map_button, map_speak_button: return "mapa"
+		map_button, expand_map_button, map_speak_button: return "mapa"
 		describe_button: return "repetir"
 		position_button: return "onde_estou"
-		options_button, top_options_button, pause_options_button: return "opcoes"
+		pause_options_button: return "opcoes"
 		help_button: return "ajuda"
 		pause_button, top_pause_button, resume_button: return "pausa"
 		back_to_menu_button, end_menu_button: return "voltar"
@@ -210,10 +217,10 @@ func _setup_focus_navigation() -> void:
 	]
 	if info_col.visible:
 		main_order.append_array([
-			map_button, describe_button, position_button, options_button, help_button, pause_button,
+			map_button, describe_button, position_button, help_button, pause_button,
 		])
 	main_order.append_array([
-		mode_toggle_button, top_minimap_button, top_options_button, top_pause_button,
+		mode_toggle_button, top_pause_button,
 	])
 	if minimap_panel.visible:
 		main_order.append(expand_map_button)
@@ -373,6 +380,8 @@ func _apply_accessibility() -> void:
 	minimap_panel.visible = AccessibilityManager.minimap_visible
 	libras_spacer.visible = AccessibilityManager.libras_enabled
 	right_col.visible = AccessibilityManager.minimap_visible or AccessibilityManager.libras_enabled
+	caption_spacer.visible = AccessibilityManager.caption_mode != 0
+	caption_spacer.custom_minimum_size.y = AccessibilityOverlay.get_caption_reserved_height()
 
 	var body_sz := AccessibilityManager.get_scaled_font_size(14)
 	var top_btn_sz := clampi(AccessibilityManager.get_scaled_font_size(13), 12, 18)
@@ -384,7 +393,7 @@ func _apply_accessibility() -> void:
 	feedback_label.add_theme_font_size_override("font_size", clampi(body_sz, 13, 22))
 	danger_label.add_theme_font_size_override("font_size", clampi(body_sz, 13, 22))
 
-	for tb in [mode_toggle_button, top_minimap_button, top_options_button, top_pause_button]:
+	for tb in [mode_toggle_button, top_pause_button]:
 		tb.add_theme_font_size_override("font_size", top_btn_sz)
 
 	mini_title.add_theme_color_override("font_color", pal["accent"])
@@ -466,14 +475,14 @@ func _update_dynamic_button_labels() -> void:
 		turn_around_button: "▼ Meia-volta (%s)" % k_back,
 		turn_right_button: "▶ Direita (%s)" % k_right,
 		mode_toggle_button: mode_txt,
-		top_minimap_button: "Mapa (%s)" % k_map,
-		top_options_button: "Opções",
-		top_pause_button: "Pausa (Esc)",
+		#top_minimap_button: "Mapa (%s)" % k_map,
+		#top_options_button: "Opções",
+		top_pause_button: "Menu (Esc)",
 		map_button: "Minimapa (%s): %s" % [k_map, mini_state],
 		expand_map_button: "Ampliar",
 		describe_button: "Ouvir descrição (%s)" % k_desc,
 		position_button: "Fio de Ariadne (%s)" % k_pos,
-		options_button: "Opções",
+		#options_button: "Opções",
 		help_button: "Ajuda (%s)" % k_help,
 		pause_button: "Pausar / Menu (Esc)",
 		map_speak_button: "Ouvir resumo (%s)" % k_desc,
@@ -743,13 +752,13 @@ func _do_move_forward() -> void:
 			AccessibilityManager.play_game_sound("monster_far", mpan)
 			AccessibilityManager.announce_sound_cue("[Som: passos distantes do monstro %s]" % mdir)
 
-	var step_msg := maze.get_step_speech(prev_zone)
+	var step_msg := maze.get_step_speech(prev_zone, false)
 	if danger >= 2:
 		_set_feedback("⚠ " + step_msg, "warn")
 	else:
 		_set_feedback("✔ " + step_msg, "ok")
 
-	var spoken := "Avançou. " + (step_msg if AccessibilityManager.audio_description else ("Voltado para " + MazeData.DIR_NAMES[maze.player_dir] + "."))
+	var spoken := "Avançou. " + (maze.get_step_speech(prev_zone) if AccessibilityManager.audio_description else ("Voltado para " + MazeData.DIR_NAMES[maze.player_dir] + "."))
 	AccessibilityManager.announce(spoken, "avancar")
 
 
@@ -774,12 +783,12 @@ func _do_turn(delta: int) -> void:
 		action_txt = "Virou à direita."
 		libras_k = "direita"
 
-	var step_msg := maze.get_step_speech()
+	var step_msg := maze.get_step_speech("", false)
 	_set_feedback("✔ " + action_txt + " " + step_msg, "ok")
 
 	var spoken := action_txt + " Voltado para " + str(res["dir_name"]) + "."
 	if AccessibilityManager.audio_description:
-		spoken += " " + step_msg
+		spoken += " " + maze.get_step_speech()
 	AccessibilityManager.announce(spoken, libras_k)
 
 
