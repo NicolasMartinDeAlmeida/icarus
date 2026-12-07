@@ -7,8 +7,8 @@ O projeto é jogável no navegador e localmente no Windows.
 ## Navegador
 
 https://oberux.itch.io/icarus
-Basta clicar no link e clicar em run game. Não é necessário nenhum login.
 
+Basta clicar no link e clicar em run game. Não é necessário nenhum login.
 ## Windows
 
 https://github.com/NicolasMartinDeAlmeida/icarus/releases/tag/release
